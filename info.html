@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About Odelia Vaz, design researcher and service designer.">
+  <meta name="author" content="Odelia Vaz">
+  <title>Odelia Vaz — About</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="assets/repeated-elements/fetch-nav-bar_and-footer.js" defer></script>
+  <style>
+    /* About only: quieter typography and the homepage's editorial composition. */
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(230px, 310px) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(40px, 5vw, 76px);
+      width: min(88vw, 1050px);
+      box-sizing: border-box;
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+      margin: 52px 0 64px;
+    }
+    .about-sidebar { min-width: 0; }
+    .about-portrait {
+      aspect-ratio: 1;
+      position: relative;
+      margin: 0;
+      width: 100%;
+    }
+    .about-portrait img {
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      display: block;
+      object-fit: cover;
+      object-position: 50% 73%;
+    }
+    .about-line {
+      position: absolute;
+      pointer-events: none;
+      opacity: .6;
+      background-repeat: no-repeat;
+    }
+    .about-line.h {
+      height: 1px;
+      width: 124%;
+      left: -12%;
+      background-image: linear-gradient(90deg, transparent, #aaa 48%, transparent),
+                        linear-gradient(90deg, transparent, #aaa 48%, transparent);
+      background-size: 35% 100%;
+      background-position: left center, right center;
+    }
+    .about-line.v {
+      width: 1px; height: 124%; top: -12%;
+      background-image: linear-gradient(180deg, transparent, #aaa 48%, transparent),
+                        linear-gradient(180deg, transparent, #aaa 48%, transparent);
+      background-size: 100% 35%;
+      background-position: center top, center bottom;
+    }
+    .about-line.top { top: 0; }
+    .about-line.bottom { bottom: 0; }
+    .about-line.left { left: 0; }
+    .about-line.right { right: 0; }
+    .about-details {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 34px 0 0;
+      padding: 17px 0 0;
+      border-top: 1px solid #dedede;
+      font-size: 12px;
+      color: var(--primary);
+    }
+    .about-details p { margin: 0; font-size: 12px; color: var(--secondary); line-height: 1.45; }
+    .about-details .resume { color: var(--primary); }
+    .about-story { min-width: 0; }
+    .about-layout p, .about-layout h1, .about-layout h2 { font-family: Merriweather, Georgia, serif !important; }
+    .about-section + .about-section {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid #dedede;
+    }
+    .about-prose { display: flex; flex-direction: column; gap: 16px; }
+    .about-story h1, .about-story h2 {
+      margin: 0 0 13px;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--primary);
+    }
+    .about-story p {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.58;
+      letter-spacing: 0;
+    }
+    .about-marker {
+      font: inherit;
+      color: inherit;
+      padding: 0 .035em;
+      background: linear-gradient(transparent 68%, #cdddf1 68%, #cdddf1 95%, transparent 95%);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    /* A larger editorial statement, only for the design philosophy. */
+    .about-story .about-approach {
+      padding-top: 26px;
+      margin-top: 32px;
+    }
+    .about-story .about-approach p {
+      font-size: clamp(18px, 1.55vw, 22px);
+      line-height: 1.5;
+      font-weight: 400;
+      letter-spacing: -.012em;
+    }
+    .about-story .about-approach .about-prose { gap: 20px; }
+    @media (max-width: 760px) {
+      .about-layout { width: min(88vw, 580px); display: flex; flex-direction: column; gap: 32px; margin-top: 34px; }
+      .about-sidebar { width: min(100%, 310px); }
+      .about-details { flex-direction: row; flex-wrap: wrap; gap: 10px 18px; margin-top: 25px; }
+      .about-story p { font-size: 14px; }
+      #nav-bar nav { flex-wrap: wrap; gap: 8px 14px; }
+      #nav-bar nav .right-items { flex-wrap: wrap; justify-content: center; gap: 8px 14px; }
+    }
+
+    /* Contact only — no changes to the rest of the About page. */
+    .about-story .about-contact {
+      margin-top: 38px;
+      padding-top: 28px;
+    }
+    .about-story .about-contact h2 {
+      font-size: clamp(23px, 2.2vw, 30px);
+      line-height: 1.25;
+      letter-spacing: -.018em;
+      margin: 0 0 25px;
+      font-weight: 500;
+    }
+    .about-contact-form {
+      display: grid;
+      gap: 13px;
+      width: 100%;
+    }
+    .about-contact-form .contact-field {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #d5d5d5;
+      border-radius: 7px;
+      background: transparent;
+      padding: 12px 14px 10px;
+      transition: border-color 150ms ease;
+    }
+    .about-contact-form .contact-field:focus-within {
+      border-color: #747b87;
+      outline: 1px solid #b3c8e1;
+      outline-offset: 1px;
+    }
+    .about-contact-form label {
+      font-family: inherit;
+      font-size: 11px;
+      line-height: 1.4;
+      letter-spacing: .045em;
+      text-transform: uppercase;
+      color: #696969;
+    }
+    .about-contact-form input:not([type="hidden"]),
+    .about-contact-form textarea {
+      display: block;
+      box-sizing: border-box;
+      border: 0;
+      background: transparent;
+      color: #303030;
+      font-family: Merriweather, Georgia, serif;
+      font-size: 15px;
+      line-height: 1.5;
+      width: 100%;
+      outline: none;
+      padding: 7px 0 2px;
+      margin: 0;
+      min-height: 34px;
+      border-radius: 0;
+    }
+    .about-contact-form textarea { min-height: 100px; resize: vertical; }
+    .about-contact-form .contact-submit {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 12px 19px;
+      border: 1px solid #323232;
+      border-radius: 5px;
+      background: #323232;
+      color: #fff;
+      font: 400 14px/1.5 Merriweather, Georgia, serif;
+      cursor: pointer;
+      transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
+    }
+    .about-contact-form .contact-submit:hover:not(:disabled) {
+      background: #dce7f4;
+      border-color: #b9cadf;
+      color: #242424;
+    }
+    .about-contact-form .contact-submit:focus-visible {
+      outline: 2px solid #687e9f;
+      outline-offset: 4px;
+    }
+    .about-contact-form .contact-submit:disabled {
+      cursor: wait;
+      opacity: .65;
+    }
+    .about-story .about-contact-form .contact-status {
+      font-size: 12px;
+      line-height: 1.6;
+      margin: 0;
+      color: #565656;
+    }
+    .about-contact-form .contact-status:empty { display: none; }
+    .about-contact-form .contact-status[data-state="error"] { color: #9a3030; }
+    .about-contact-form .contact-status[data-state="success"] { color: #326347; }
+  </style>
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico?v=odelia-1">
+</head>
+<body>
+  <div id="nav-bar"></div>
+  <main class="about-layout">
+    <aside class="about-sidebar" aria-label="Portrait and contact details">
+      <figure class="about-portrait">
+        <img src="assets/about/studio.webp" alt="Studio portrait of Odelia Vaz">
+        <i class="about-line h top" aria-hidden="true"></i>
+        <i class="about-line h bottom" aria-hidden="true"></i>
+        <i class="about-line v left" aria-hidden="true"></i>
+        <i class="about-line v right" aria-hidden="true"></i>
+      </figure>
+      <div class="about-details">
+        <!-- Add Odelia's actual resume and contact URLs when provided. -->
+        <p class="resume">CV / Resume</p>
+        <p>Email</p>
+        <p>LinkedIn</p>
+        <p>Instagram</p>
+      </div>
+    </aside>
+    <div class="about-story">
+    <section class="about-section" aria-labelledby="about">
+      <h1 id="about">About</h1>
+      <div class="about-prose">
+        <p>I recently completed my MA in Service Design at London College of Communication, University of the Arts London. My interests lie in <mark class="about-marker">ethnography, consumer behaviour and systemic design</mark>.</p>
+        <p>I am currently looking for opportunities in service design and design research, where I can use research to understand how people navigate everyday systems and translate those insights into meaningful services.</p>
+        <p>Over the years, I have also come to appreciate the importance of mentors, particularly those who have encouraged me to develop my <mark class="about-marker">own school of thought</mark> in design. I look forward to connecting with people who can challenge my perspectives and with whom I can exchange ideas and learn.</p>
+      </div>
+    </section>
+    <section class="about-section" aria-labelledby="previously">
+      <h2 id="previously">Previously</h2>
+      <div class="about-prose">
+        <p>I studied Fashion Communication at NIFT Bhubaneswar and began my practice in graphic design, gaining experience in visual communication, branding and packaging design at a design studio in India and at MMR Research Worldwide.</p>
+        <p>In 2024, I joined DS Insights, where I spent about a year exploring ethnographic research and consumer behaviour, while also assisting in co-creative workshops at design colleges across India. This was a <mark class="about-marker">period of divergence</mark> in my practice, as I explored disciplines beyond graphic design and became increasingly curious about how people think, behave and exchange knowledge.</p>
+        <p>I then moved to London to pursue my MA in Service Design, where university projects became a medium to explore healthcare, organisational design, public services and venture design. Alongside my studies, I also worked on two projects through UAL Arts Temps. Having explored different facets of design, I began to <mark class="about-marker">converge my practice towards service design</mark>. These experiences have broadened my understanding of the role design can play in shaping systems.</p>
+      </div>
+    </section>
+    <section class="about-section about-approach" aria-label="Design philosophy">
+      <div class="about-prose">
+        <p>I endeavour to understand the reasons behind human behaviour, the cultural contexts in which people live and the systems that shape their everyday decisions. I see service design as both <mark class="about-marker">a method of inquiry and a means of intervention</mark>, bringing together different perspectives to identify where meaningful change can take place.</p>
+        <p>I believe that designing for change begins with understanding what already exists, recognising the knowledge people hold and being sensitive to the contexts in which we intervene.</p>
+      </div>
+    </section>
+
+    <section class="about-section about-contact" id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Have something in mind?<br>Let’s talk.</h2>
+      <form class="about-contact-form" id="portfolio-contact-form" action="https://formspree.io/f/meakvbrn" method="POST">
+        <div class="contact-field">
+          <label for="contact-name">Your name *</label>
+          <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="150" required>
+        </div>
+        <div class="contact-field">
+          <label for="contact-email">Email *</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        </div>
+        <div class="contact-field">
+          <label for="contact-organisation">Organisation (optional)</label>
+          <input id="contact-organisation" name="organisation" type="text" autocomplete="organization" maxlength="200">
+        </div>
+        <div class="contact-field">
+          <label for="contact-message">Message *</label>
+          <textarea id="contact-message" name="message" rows="4" maxlength="5000" required></textarea>
+        </div>
+        <input type="hidden" name="_subject" value="New portfolio enquiry">
+        <button class="contact-submit" type="submit">Send message <span aria-hidden="true">↗</span></button>
+        <p class="contact-status" id="contact-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      </form>
+    </section>
+    </div>
+  </main>
+  <div id="footer_content"></div>
+
+  <script>
+    (() => {
+      const form = document.getElementById('portfolio-contact-form');
+      if (!form || !window.fetch || !window.FormData) return;
+      const button = form.querySelector('button[type="submit"]');
+      const status = document.getElementById('contact-status');
+      let busy = false;
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (busy || !form.reportValidity()) return;
+        busy = true;
+        button.disabled = true;
+        button.textContent = 'Sending…';
+        status.dataset.state = 'pending';
+        status.textContent = 'Sending your message…';
+        try {
+          const response = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' }
+          });
+          if (!response.ok) {
+            status.dataset.state = 'error';
+            status.textContent = response.status === 429
+              ? 'Too many messages have been sent. Please try again later.'
+              : 'Your message could not be sent. Please try again.';
+            return;
+          }
+          form.reset();
+          status.dataset.state = 'success';
+          status.textContent = 'Thank you for reaching out. Your message has been sent!';
+        } catch (error) {
+          status.dataset.state = 'error';
+          status.textContent = 'Your message could not be sent. Check your connection and try again.';
+        } finally {
+          busy = false;
+          button.disabled = false;
+          button.innerHTML = 'Send message <span aria-hidden="true">↗</span>';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+

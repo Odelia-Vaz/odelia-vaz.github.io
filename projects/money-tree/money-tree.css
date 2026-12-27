@@ -1,0 +1,127 @@
+/* Based on the supplied, edited Table of Origins template. Scoped to Money Tree. */
+.money-case .case-reading .project-intro {
+  grid-template-columns: minmax(0, 1fr);
+}
+.money-case .case-reading .pc-copy h4 {
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.money-case .case-reading .pc-copy > figure.money-gallery {
+  --gallery-gap: calc(var(--base_size) * .8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gallery-gap);
+  margin: 6px 0;
+}
+.money-case .money-gallery-row {
+  display: grid;
+  grid-template-columns: var(--columns, minmax(0, 1fr));
+  gap: var(--gallery-gap);
+  align-items: start;
+}
+.money-case .money-gallery-cell {
+  min-width: 0;
+}
+.money-case .money-gallery-cell a {
+  display: block;
+}
+.money-case .money-video-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #171717;
+}
+.money-case .money-video-frame[hidden],
+.money-case .money-video-note[hidden] { display: none; }
+.money-case .money-video-note {
+  padding-block: .65rem;
+  color: var(--secondary, #555);
+  border-block: 1px solid var(--tertiary, #ddd);
+}
+.money-case .money-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.money-case .money-meta-grid p {
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+  margin: 0 0 6px !important;
+}
+
+.money-case .money-meta-grid strong {
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .money-case .money-meta-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+@media (min-width: 1100px) {
+  .money-case.with-case-contents .case-layout {
+    grid-template-columns: 245px minmax(0, 1fr);
+  }
+
+  :where(.money-case) .contents-links a {
+    white-space: nowrap;
+    font-size: 11.5px;
+  }
+}
+
+.money-case #about { scroll-margin-top: 24px; }
+.money-case .case-reading .pc-copy .money-gallery-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+}
+.money-case .case-reading .pc-copy .money-gallery-cell figcaption {
+  color: var(--secondary, #555);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.money-case .money-gallery-row:only-child[data-count="1"] {
+  width: 100%;
+}
+.money-case .money-gallery-cell img {
+  object-fit: contain;
+}
+.money-case .money-gallery-cell a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (max-width: 800px) {
+  .money-case .money-gallery-row[data-count="3"] {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .money-case .money-gallery-row[data-count="3"] > * {
+    flex: 0 0 calc((100% - var(--gallery-gap)) * var(--pair-share));
+  }
+  .money-case .money-gallery-row[data-count="3"] > :last-child {
+    flex-basis: min(65%, 305px);
+    margin-inline: auto;
+  }
+  .money-case .money-two-portraits .money-gallery-row[data-count="3"] > :last-child {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .money-case .money-slide-grid .money-gallery-row,
+  .money-case .money-mixed-evidence .money-gallery-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .money-case .money-mixed-evidence .money-gallery-cell:has(img[src$="codiscovery-2.webp"]),
+  .money-case .money-mixed-evidence .money-gallery-cell:has(img[src$="codiscovery-3.webp"]) {
+    width: min(100%, 320px);
+    justify-self: center;
+  }
+}

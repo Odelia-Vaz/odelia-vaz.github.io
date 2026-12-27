@@ -1,0 +1,102 @@
+/* Only affects the project index. Keeps the existing grid, type and case studies. */
+.portfolio-projects .gallery_item:hover,
+.portfolio-projects .gallery_item:focus-visible { background-color: transparent; }
+.portfolio-projects .gallery_item:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+}
+.portfolio-projects .project-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  background: var(--tertiary, #eee);
+  margin-bottom: .6em;
+}
+.portfolio-projects .project-cover > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.portfolio-projects .project-cover-synopsis {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(14px, 1.35vw, 22px);
+  color: #fff;
+  background: linear-gradient(180deg, rgba(25,25,25,.55), rgba(25,25,25,.88));
+  font-family: inherit;
+  font-size: clamp(15px, 1.05vw, 18px);
+  line-height: 1.45;
+  text-align: left;
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+.portfolio-projects .gallery_item:hover .project-cover-synopsis,
+.portfolio-projects .gallery_item:focus .project-cover-synopsis { opacity: 1; }
+@media (hover: none), (pointer: coarse) {
+  .portfolio-projects .project-cover {
+    display: contents;
+  }
+  .portfolio-projects .project-cover > img {
+    aspect-ratio: 16 / 9;
+    height: auto;
+    order: 0;
+    margin-bottom: .6em;
+  }
+  .portfolio-projects .gallery_item > .top { order: 1; }
+  .portfolio-projects .gallery_item > .bottom { order: 2; }
+  .portfolio-projects .project-cover-synopsis {
+    position: static;
+    order: 3;
+    display: block;
+    padding: .65em 0 .1em;
+    color: var(--primary, #292929);
+    background: none;
+    opacity: 1;
+    font-size: var(--base_size, 16px);
+  }
+}
+@media (max-width: 560px) {
+  .portfolio-projects .gallery_item { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-projects .project-cover-synopsis { transition: none; }
+}
+
+/* Collapsible archive: same card treatment, no global layout changes. */
+.portfolio-projects .visual-projects {
+  margin: clamp(32px, 5vw, 64px) 1em 2em;
+  border-top: 1px solid var(--tertiary, #ddd);
+  border-bottom: 1px solid var(--tertiary, #ddd);
+}
+.portfolio-projects .visual-projects > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  padding: 18px 0;
+  font-size: calc(var(--base_size) * 1.05);
+  color: var(--primary, #333);
+  list-style: none;
+}
+.portfolio-projects .visual-projects > summary::-webkit-details-marker {display:none;}
+.portfolio-projects .visual-projects > summary::after {
+  content: '';
+  width: 8px; height: 8px;
+  border-right: 1px solid currentColor; border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+  margin-right: 4px;
+}
+.portfolio-projects .visual-projects[open] > summary::after {transform:rotate(225deg);}
+.portfolio-projects .visual-projects > summary:focus-visible {outline:1px solid currentColor;outline-offset:5px;}
+.portfolio-projects .visual-projects > .gallery {margin-inline:-1em;width:calc(100% + 2em);height:auto;padding-bottom:1em;}

@@ -1,0 +1,41 @@
+/* Frozen Food only. Uses the existing shared portfolio stylesheet. */
+.food-case .case-reading .project-intro { grid-template-columns:minmax(0,1fr); }
+.food-case .food-meta-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;}
+.food-case .food-meta-grid p {font-size:13px!important;line-height:1.6!important;margin:0 0 6px!important;}
+.food-case .food-meta-grid strong {font-weight:600;}
+.food-case .case-reading .pc-copy > .food-gallery {display:flex;flex-direction:column;gap:8px;width:100%;max-width:none;margin:10px 0 18px;}
+.food-case .case-reading .pc-copy > .food-gallery.food-narrow {max-width:610px;align-self:center;}
+.food-case .food-row {display:grid;gap:12px;align-items:start;min-width:0;}
+.food-case .food-cols-1 {grid-template-columns:minmax(0,1fr);}
+.food-case .food-cols-2 {grid-template-columns:repeat(2,minmax(0,1fr));}
+.food-case .case-reading .pc-copy .food-cell {display:flex;flex-direction:column;gap:6px;min-width:0;width:100%;margin:0;padding:0;}
+.food-case .food-cell a {display:block;min-width:0;text-decoration:none;border:0;}
+.food-case .case-reading .food-cell img {display:block;width:100%;height:auto;max-width:100%;object-fit:contain;}
+.food-case .case-reading .food-cell figcaption {font-size:12px;line-height:1.5;color:var(--secondary,#666);margin:0;max-width:none;}
+.food-case .food-cell a:focus-visible,.food-case .food-contents-toggle:focus-visible {outline:2px solid currentColor;outline-offset:3px;}
+.food-case #about {scroll-margin-top:24px;}
+.food-case .food-contents-toggle[hidden] {display:none!important;}
+.food-case .food-contents-toggle {display:flex;justify-content:space-between;align-items:center;gap:10px;background:transparent;border:0;color:var(--primary,#333);padding:0;width:100%;font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:left;}
+.food-case .food-contents-toggle span{font-size:17px;transition:transform .15s;}
+.food-case .food-contents-toggle[aria-expanded="true"] span{transform:rotate(180deg);}
+@media(min-width:1100px){
+ .food-case.with-case-contents .case-layout {grid-template-columns:245px minmax(0,1fr);}
+ .food-case .contents-links a {white-space:nowrap;font-size:11.5px;}
+}
+@media(max-width:800px){
+ .food-case .food-mobile-js .contents-title{display:none;}
+ .food-case .food-mobile-js .contents-links{padding-top:10px;}
+ .food-case .food-mobile-js.food-contents-closed .contents-links{display:none;}
+}
+@media(max-width:600px){
+ .food-case .food-meta-grid{grid-template-columns:minmax(0,1fr);gap:8px;}
+ .food-case .food-cols-2{grid-template-columns:minmax(0,1fr);gap:14px;}
+}
+@media(prefers-reduced-motion:reduce){.food-case .food-contents-toggle span{transition:none;}}
+
+
+.food-case .case-reading .pc-copy > .food-gallery {box-sizing:border-box;align-self:center;}
+.food-case .case-reading .pc-copy .food-cell figcaption {border:0;padding:0;}
+.food-case .case-reading .pc-copy .food-question {margin:2px 0 6px;padding:8px 0 8px 15px;border-left:2px solid var(--secondary,#999);}
+.food-case .case-reading .pc-copy .food-question p {font-size:16px!important;line-height:1.7;color:var(--primary,#333);font-style:italic;}
+.food-case .case-reading .pc-copy .food-research-details p {margin:0 0 5px;}

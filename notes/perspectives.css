@@ -1,0 +1,8 @@
+/* Existing article typography; only constrain imported media and references. */
+.perspective-article .text-container figure {margin: 18px 0; width:100%; max-width:100%;}
+.perspective-article .text-container figure img {display:block; width:auto; max-width:100%; height:auto; margin:0 auto;}
+.perspective-article .text-container figure figcaption {font-size:12px; color:var(--secondary,#777); line-height:1.5; margin-top:6px;}
+.perspective-article .text-container a {overflow-wrap:anywhere;}
+.perspective-article .text-container ul {list-style:disc; padding-left:1.4em;}
+.perspective-article header .left-items {min-width:0;}
+.perspective-article header h2 {white-space:normal; overflow-wrap:break-word;}
